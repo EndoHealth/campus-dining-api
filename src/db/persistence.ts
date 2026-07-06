@@ -247,8 +247,23 @@ function stationDbId(periodId: string, sourceStationId: string, sortOrder: numbe
   return stableId('station', periodId, sourceStationId, String(sortOrder));
 }
 
-function menuItemDbId(menuId: string, item: NormalizedMenuItem, sortOrder: number) {
-  return stableId('item', menuId, item.id, item.sourceItemId ?? '', item.name, String(sortOrder));
+function menuItemDbId(
+  menuId: string,
+  periodId: string | undefined,
+  stationId: string | undefined,
+  item: NormalizedMenuItem,
+  sortOrder: number
+) {
+  return stableId(
+    'item',
+    menuId,
+    periodId ?? '',
+    stationId ?? '',
+    item.id,
+    item.sourceItemId ?? '',
+    item.name,
+    String(sortOrder)
+  );
 }
 
 function stableId(prefix: string, ...parts: string[]) {
@@ -288,7 +303,7 @@ async function createMenuItem(
   }
 ) {
   const { schoolId, menuId, periodId, stationId, item, itemIndex } = input;
-  const dbItemId = menuItemDbId(menuId, item, itemIndex);
+  const dbItemId = menuItemDbId(menuId, periodId, stationId, item, itemIndex);
   const factSource = item.isEstimated ? 'llm_estimated' : 'official';
 
   await tx.menuItem.create({
