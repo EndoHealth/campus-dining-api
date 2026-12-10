@@ -1,9 +1,12 @@
 # Campus Dining API Agent Entry
 
-Canonical cross-repo SSOT lives in:
+Project docs live in this repo:
 
-- `../ai-voice-docs/docs/agent-entry.md`
-- `../ai-voice-docs/docs/projects/campus-dining-api/00-agent-entry.md`
+- [`docs/00-agent-entry.md`](docs/00-agent-entry.md) - status, read order,
+  implementation evidence
+- [`docs/contracts.md`](docs/contracts.md)
+- [`docs/master-dag.md`](docs/master-dag.md)
+- [`docs/module-dags.md`](docs/module-dags.md)
 
 ## Repo Basics
 
